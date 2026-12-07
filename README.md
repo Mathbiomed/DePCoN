@@ -8,7 +8,7 @@ Discontinuous external inputs such as switching rules, pulsed stimuli, or sleepâ
 
 DePCoN builds smoothing into the optimization itself instead of treating it as a fixed preprocessing step:
 
-1. **Heat-kernel smoothing.** The discontinuous input $S(t)$ is convolved with the heat kernel $K_\tau(t)=\frac{1}{\sqrt{4\pi\tau}}e^{-t^2/(4\tau)}$. This gives a hierarchy of smoothed inputs $\{S_{\tau_n}\}_{n=0}^{N}$ with $\tau_N > \dots > \tau_1 > \tau_0 = 0$, where $S_{\tau_0}=S$ is the original input.
+1. **Heat-kernel smoothing.** The discontinuous input $S(t)$ is convolved with the heat kernel $K_\tau(t)=\frac{1}{\sqrt{4\pi\tau}}e^{-t^2/(4\tau)}$. This gives a hierarchy of smoothed inputs $\lbrace S_{\tau_n}\rbrace_{n=0}^{N}$ with $\tau_N > \dots > \tau_1 > \tau_0 = 0$, where $S_{\tau_0}=S$ is the original input.
 2. **Predictor.** Starting from an initial guess $\vec p_{\tau_N}$ at the coarsest scale, a network $f_\theta$ propagates the estimates toward the original problem, $\vec p_{\tau_{n-1}} = f_\theta(\vec p_{\tau_n})$. In code this is a residual update $\vec p_{\tau_{n-1}} = \vec p_{\tau_n} + (\tau_n-\tau_{n-1})\,g_\theta(\vec p_{\tau_n})$. The network $g_\theta$ is an MLP with layers $d_p \to 64 \to 32 \to 16 \to d_p$ and ReLU activations.
 3. **Corrector.** For every scale, the $\tau$-dependent system is solved with a Neural ODE (fixed-step RK4) and compared with the observations. The scale-wise losses are summed, $L_{\text{multi}} = \sum_{n=0}^{N} L_{\tau_n}$, and $\vec p_{\tau_N}$ and $\theta$ are trained jointly with Adam.
 4. **Stopping.** Training stops once the coefficient of variation of $\vec p_{\tau_0}$ over the last logged estimates falls below a threshold.
