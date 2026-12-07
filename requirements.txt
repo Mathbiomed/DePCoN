@@ -1,0 +1,6 @@
+# Python >= 3.10. CPU is sufficient; all experiments run on CPU by default.
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+torch>=2.0
+torchdiffeq>=0.2.3
