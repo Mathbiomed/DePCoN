@@ -1,10 +1,6 @@
 # DePCoN: Deep Predictor–Corrector Networks
 
-Official implementation of
-
-> **Robust Parameter Estimation for Dynamical Systems with Discontinuous Inputs: Deep Predictor-Corrector Networks (DePCoN) Approach**
-> Gyeongwan Gu\*, Jinwoo Hyun\*, Hyeontae Jo, Jae Kyoung Kim (\*equal contribution)
-> Submitted to *Journal of Computational Physics*.
+Official implementation of *Robust Parameter Estimation for Dynamical Systems with Discontinuous Inputs: Deep Predictor-Corrector Networks (DePCoN) Approach*
 
 ## Overview
 
@@ -14,18 +10,18 @@ DePCoN builds smoothing into the optimization itself instead of treating it as a
 
 1. **Heat-kernel smoothing.** The discontinuous input $S(t)$ is convolved with the heat kernel $K_\tau(t)=\frac{1}{\sqrt{4\pi\tau}}e^{-t^2/(4\tau)}$. This gives a hierarchy of smoothed inputs $\{S_{\tau_n}\}_{n=0}^{N}$ with $\tau_N > \dots > \tau_1 > \tau_0 = 0$, where $S_{\tau_0}=S$ is the original input.
 2. **Predictor.** Starting from an initial guess $\vec p_{\tau_N}$ at the coarsest scale, a network $f_\theta$ propagates the estimates toward the original problem, $\vec p_{\tau_{n-1}} = f_\theta(\vec p_{\tau_n})$. In code this is a residual update $\vec p_{\tau_{n-1}} = \vec p_{\tau_n} + (\tau_n-\tau_{n-1})\,g_\theta(\vec p_{\tau_n})$. The network $g_\theta$ is an MLP with layers $d_p \to 64 \to 32 \to 16 \to d_p$ and ReLU activations.
-3. **Corrector.** For every scale, the $\tau$-dependent system is solved with a Neural ODE (fixed-step RK4, `torchdiffeq`) and compared with the observations. The scale-wise losses are summed, $L_{\text{multi}} = \sum_{n=0}^{N} L_{\tau_n}$, and $\vec p_{\tau_N}$ and $\theta$ are trained jointly with Adam.
+3. **Corrector.** For every scale, the $\tau$-dependent system is solved with a Neural ODE (fixed-step RK4) and compared with the observations. The scale-wise losses are summed, $L_{\text{multi}} = \sum_{n=0}^{N} L_{\tau_n}$, and $\vec p_{\tau_N}$ and $\theta$ are trained jointly with Adam.
 4. **Stopping.** Training stops once the coefficient of variation of $\vec p_{\tau_0}$ over the last logged estimates falls below a threshold.
 
 The estimate reported is $\vec p_{\tau_0}$, the parameter of the original, unsmoothed system.
 
 ## Benchmarks
 
-| Key | System | Estimated parameters (code order) | Observations | Input $S(t)$ |
+| Key | System | Estimated parameters | Observations | Input $S(t)$ |
 |---|---|---|---|---|
 | `CP` | Circadian pacemaker | $G, \gamma, \tau_c, k$ | $y_1, y_2$ at 80 time points on $[0, 144]$ h | Measured wearable light (`data/real_light_data.csv`) |
 | `DC` | Non-ideal switched DC buck converter | $r_1, r_2, V_g, v_{fd}$ | $i_L, v_c$ at 100 time points on $[0, 0.1]$ s | Random two-state switching sequence |
-| `HR` | Memristive Hindmarsh–Rose neuron | $a, b, A, k_0$ | $x$ only, at 30 time points on $[0, 3]$ s | $\operatorname{sgn}(\sin 4\pi t)$ |
+| `HR` | Memristive Hindmarsh–Rose neuron | $a, b, A, k_0$ | $x$ only, at 30 time points on $[0, 3]$ s | $\mathrm{sgn}(\sin 4\pi t)$ |
 
 The manuscript writes the circadian parameters as $\vec p=(\tau_c,\gamma,G,k)$. The code stores them in the order $(G,\gamma,\tau_c,k)$.
 
@@ -41,7 +37,7 @@ DePCoN/
 ├── results/                  # Outputs of main_*.py
 ├── source/
 │   ├── smoothing.py          # Heat-kernel convolution, differentiable interpolation
-│   ├── model.py              # Predictor-corrector network (shared by all systems)
+│   ├── model.py              # Predictor-corrector network 
 │   ├── utils.py              # Seeding, RK4, observation loading, CV/MAPE, saving
 │   ├── runner.py             # Command-line driver used by main_*.py
 │   ├── cp.py                 # Circadian pacemaker: model, input, data generation, training
@@ -142,12 +138,14 @@ The paper is under review. Until it is published, please cite:
 @article{gu2026depcon,
   title   = {Robust Parameter Estimation for Dynamical Systems with Discontinuous Inputs:
              Deep Predictor-Corrector Networks (DePCoN) Approach},
-  author  = {Gu, Gyeongwan and Hyun, Jinwoo and Jo, Hyeontae and Kim, Jae Kyoung},
-  journal = {Submitted to Journal of Computational Physics},
+  author  = {Gyeongwan Gu and Jinwoo Hyun and Hyeontae Jo and Jae Kyoung Kim},
+  journal = {Submitted},
   year    = {2026}
 }
 ```
 
-## License
+## Citation and license
 
-TBD
+Please cite the associated DePCoN manuscript and the software version used. Final manuscript citation and repository/archive identifiers will be added when available.
+
+Released under the [MIT License](LICENSE).
