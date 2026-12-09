@@ -1,8 +1,8 @@
 """DePCoN parameter estimation for the switched DC buck converter (DC) benchmark.
 
-Usage:  python main_DC.py [--seeds 0 1 2 ...] [--max-epochs N]
+Usage:  python main_DC.py 
 Input:  data/data_DC.csv
-Output: results/DC_DePCoN_seed<k>.csv (and DC_DePCoN_summary.csv for several seeds)
+Output: results/DC_DePCoN_seed<k>.csv 
 Settings: config.DC_CONFIG
 """
 
