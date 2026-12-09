@@ -2,9 +2,9 @@
 
 Only the membrane potential x is used in the loss; y and phi are reconstructed.
 
-Usage:  python main_HR.py [--seeds 0 1 2 ...] [--max-epochs N]
+Usage:  python main_HR.py 
 Input:  data/data_HR.csv
-Output: results/HR_DePCoN_seed<k>.csv (and HR_DePCoN_summary.csv for several seeds)
+Output: results/HR_DePCoN_seed<k>.csv 
 Settings: config.HR_CONFIG
 """
 
