@@ -18,7 +18,7 @@ RESULTS_DIR = ROOT_DIR / "results"
 
 # Common settings
 DEVICE = "cpu"
-SEEDS = [0]                 # Random seeds for the initial guess; use range(30) for 30 trials.
+SEEDS = [0]                 # Random seeds for a single trial.
 INIT_RANGE = (1 / 4, 4)     # Initial guess sampled from [p_o/4, 4 p_o].
 MAX_EPOCHS = 50_000
 LOG_REPORT = 10             # Log (and store) the estimates every LOG_REPORT epochs.
