@@ -1,8 +1,8 @@
 """DePCoN parameter estimation for the circadian pacemaker (CP) benchmark.
 
-Usage:  python main_CP.py [--seeds 0 1 2 ...] [--max-epochs N]
+Usage:  python main_CP.py 
 Input:  data/data_CP.csv, data/real_light_data.csv
-Output: results/CP_DePCoN_seed<k>.csv (and CP_DePCoN_summary.csv for several seeds)
+Output: results/CP_DePCoN_seed<k>.csv
 Settings: config.CP_CONFIG
 """
 
