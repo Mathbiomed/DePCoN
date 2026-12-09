@@ -86,13 +86,7 @@ python main_DC.py
 python main_HR.py
 ```
 
-Each seed draws its own initial guess uniformly from $P_o=[\vec p_o/4,\,4\vec p_o]$. To repeat the 30 randomized trials reported in the paper, run:
-
-```bash
-python main_CP.py --seeds $(seq 0 29)
-```
-
-For a quick check, use `--max-epochs` to cap training (for example, `--max-epochs 50`).
+Each seed draws its own initial guess uniformly from $P_o=[\vec p_o/4,\,4\vec p_o]$. 
 
 ### 3. Outputs
 
